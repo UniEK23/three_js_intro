@@ -2,10 +2,10 @@ import * as THREE from "three";
 
 // 1. Create scene
 const scene = new THREE.Scene();
-scene.background = new THREE.Color("#F0F0F0");
+scene.background = new THREE.Color("#030303");
 
 // 2. Add camera
-const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight,0.1, 1000);
 camera.position.z = 5;
 
 // 3. Add Cube object
@@ -18,7 +18,7 @@ scene.add(cube)
 const light = new THREE.DirectionalLight(0x9CDBA6, 3);
 light.position.set(1, 1, 1);
 scene.add(light);
-// scene.add(new THREE.AmbientLight(0xffffff, 1));
+scene.add(new THREE.AmbientLight(0xffffff, 1));
 
 // 5. Set up renderer
 const renderer = new THREE.WebGLRenderer();
@@ -36,3 +36,10 @@ function animate() {
 }
 
 animate();
+
+// Make canvas and camera adapt to window resizing
+window.addEventListener("resize", () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+})

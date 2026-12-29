@@ -2,7 +2,7 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { OrbitControls, Sparkles } from '@react-three/drei';
 import { useRef } from 'react';
 
-const RotatingCube = () => {
+const RotatingCylinder = () => {
   const meshRef = useRef();
 
   useFrame(() => {
@@ -31,7 +31,7 @@ const App = () => {
 
       <color attach='background' args={['#0f0f0f']} />
 
-      <RotatingCube />
+      <RotatingCylinder />
     </Canvas>
   )
 }
